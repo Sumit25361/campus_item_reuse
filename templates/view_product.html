@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Products - Campus Reuse Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/marketplace.css') }}">
+</head>
+<body class="marketplace-page">
+    {% include 'nav.html' %}
+
+    <main class="page-shell">
+        <div class="page-header">
+            <div>
+                <span class="page-badge">Campus Marketplace</span>
+                <h1 class="page-title">Available Products</h1>
+                <p class="page-subtitle">Explore pre-loved textbooks, electronics, and essentials listed by students.</p>
+            </div>
+            
+<form action="{{ url_for('fillter') }}" method="GET">
+    <div class="card shadow-sm border-0 p-3 mb-4">
+        <div class="row align-items-end g-3">
+
+            <div class="col-md-8">
+                <label for="pt" class="form-label fw-semibold">
+                    <i class="bi bi-funnel"></i> Filter Products
+                </label>
+
+                <select name="product_type" id="pt"
+                        class="form-select">
+                    <option value="">All products</option>
+                    <option value="Books">Book</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Sports Equipment">Sports</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <button type="submit"
+                        class="btn btn-primary w-80">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+
+        </div>
+    </div>
+</form>
+
+            <a href="{{ url_for('add_product') }}" class="btn-emerald">+ Sell a Product</a>
+        </div>
+
+        {% if data %}
+        <div class="product-grid">
+            {% for i in data %}
+            <article class="product-card">
+                <div class="product-thumb">
+                    <img src="{{ url_for('static', filename=i[7]) if i[7] else url_for('static', filename='images/others.png') }}"
+                         alt="{{ i[2] }}">
+                    <span class="product-type-pill">{{ i[3] }}</span>
+                </div>
+
+                <div class="product-body">
+                    <div class="product-title-row">
+                        <h2 class="product-name">{{ i[2] }}</h2>
+                        <span class="product-price">{{ i[5] }}</span>
+                    </div>
+
+                    <p class="product-desc">{{ i[4] }}</p>
+
+                    <div class="product-meta">
+                        <span class="condition-pill">Condition: {{ i[6] }}</span>
+                        <a href="{{ url_for('contact_seller', pid=i[0]) }}" class="btn-emerald">
+                            Contact Seller
+                        </a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h4>No products listed yet</h4>
+            <p>Be the first student to post an item on Campus Reuse Marketplace.</p>
+            <a href="{{ url_for('add_product') }}" class="btn-emerald">Post Your First Item</a>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>

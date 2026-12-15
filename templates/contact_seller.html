@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data[0] }} - Campus Reuse Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/marketplace.css') }}">
+</head>
+<body class="marketplace-page">
+    {% include 'nav.html' %}
+
+    <main class="page-shell-medium">
+        <div class="page-header">
+            <div>
+                <span class="page-badge">Product Details</span>
+                <h1 class="page-title">{{ data[0] }}</h1>
+                <p class="page-subtitle">Review item details and connect directly with the seller.</p>
+            </div>
+            <a href="{{ url_for('view_product') }}" class="btn-slate-outline">Back to Products</a>
+        </div>
+
+        <div class="detail-layout">
+            <section class="detail-media-card">
+                <div class="detail-image-wrap">
+                    <img src="{{ url_for('static', filename=data[5]) if data[5] else url_for('static', filename='images/others.png') }}"
+                         alt="{{ data[0] }}">
+                </div>
+                <div class="detail-info">
+                    <div class="detail-tags">
+                        <span class="tag-emerald">{{ data[1] }}</span>
+                        <span class="tag-slate">Condition: {{ data[4] }}</span>
+                    </div>
+                    <h2 class="detail-title">{{ data[0] }}</h2>
+                    <div class="detail-price">Price: {{ data[3] }}</div>
+                    <p class="detail-desc">{{ data[2] }}</p>
+                </div>
+            </section>
+
+            <aside class="seller-card">
+                <h3>Seller Information</h3>
+
+                <div class="seller-row">
+                    <span class="seller-label">Name</span>
+                    <span class="seller-value">{{ data[6] }}</span>
+                </div>
+                <div class="seller-row">
+                    <span class="seller-label">Email</span>
+                    <span class="seller-value">{{ data[7] }}</span>
+                </div>
+                <div class="seller-row">
+                    <span class="seller-label">Contact</span>
+                    <span class="seller-value">{{ data[8] }}</span>
+                </div>
+
+                <form action="{{ url_for('conversations', pid=pid) }}">
+                    <div class="d-grid">
+                        <button type="submit" class="btn-emerald">
+                            Start Chat with Seller
+                        </button>
+                    </div>
+                </form>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

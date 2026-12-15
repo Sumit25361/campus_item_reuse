@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Campus Reuse Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/marketplace.css') }}">
+</head>
+<body class="marketplace-page">
+    {% include 'nav.html' %}
+
+    <main class="page-shell-narrow">
+        <div class="page-header">
+            <div>
+                <span class="page-badge">Sell an Item</span>
+                <h1 class="page-title">List a Campus Item</h1>
+                <p class="page-subtitle">Share textbooks, electronics, or essentials with fellow students.</p>
+            </div>
+            <a href="{{ url_for('view_product') }}" class="btn-slate-outline">Browse Products</a>
+        </div>
+
+        <div class="surface-card">
+            <form action="{{ url_for('addit') }}" method="POST" enctype="multipart/form-data" class="market-form">
+                <div class="mb-3">
+                    <label class="form-label" for="name">Product Name</label>
+                    <input type="text" placeholder="e.g., Engineering Mathematics Textbook"
+                           class="form-control" name="product_name" id="name" required>
+                </div>
+
+                <div class="form-grid-2 mb-3">
+                    <div>
+                        <label for="type" class="form-label">Product Type</label>
+                        <select name="product_type" id="type" class="form-select" required>
+                            <option value="">Select product type</option>
+                            <option value="books">Book</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Sports Equipment">Sports</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Furniture">Notes</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="pc" class="form-label">Product Condition</label>
+                        <select name="product_condition" id="pc" class="form-select" required>
+                            <option value="">Select condition</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Bad">Bad</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-2 mb-3">
+                    <div>
+                        <label for="price" class="form-label">Price</label>
+                        <input type="number" placeholder="Enter item price"
+                               id="price" name="price" class="form-control" min="0" step="any" required>
+                    </div>
+
+                    <div>
+                        <label for="img" class="form-label">Product Image</label>
+                        <input type="file" name="product_image"
+                               id="img" class="form-control" accept="image/*" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="dis" class="form-label">Description</label>
+                    <textarea name="description" id="dis"
+                              placeholder="Describe item age, features, pickup details, etc."
+                              class="form-control" required></textarea>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn-emerald">
+                        Publish Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

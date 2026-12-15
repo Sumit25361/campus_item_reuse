@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Campus Reuse Marketplace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="dashboard-page">
+    {% include 'nav.html' %}
+
+    <main class="dashboard-container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="hero-badge">Sustainable Student Exchange</span>
+                <h2>Campus Reuse Marketplace</h2>
+                <h3>Buy, sell, and reuse textbooks, electronics, and dorm essentials safely with students on campus.</h3>
+                <div class="hero-actions">
+                    <a href="{{ url_for('login') }}" class="btn-primary-cta">Login</a>
+                    <a href="{{ url_for('register') }}" class="btn-secondary-cta">Create Account</a>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <img src="{{ url_for('static', filename='images/campus_hero.png') }}" alt="Campus Reuse Marketplace">
+            </div>
+        </section>
+    </main>
+</body>
+</html>

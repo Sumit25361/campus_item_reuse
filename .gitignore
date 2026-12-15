@@ -1,0 +1,24 @@
+# Environment variables (contains SECRET_KEY - never commit to GitHub)
+.env
+.env.*
+!.env.example
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Local SQLite database (contains user records/passwords)
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor & temporary files
+tempCodeRunnerFile.py
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

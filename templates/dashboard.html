@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Campus Reuse Marketplace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="dashboard-page">
+    {% include 'nav.html' %}
+
+    <main class="dashboard-container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="hero-badge">Sustainable Student Exchange</span>
+                <h2>Welcome to Campus Reuse Marketplace</h2>
+                <h3>Where students buy, sell, and reuse textbooks, electronics, dorm gear, and study essentials right on campus.</h3>
+                <div class="hero-actions">
+                    <a href="{{url_for('view_product')}}" class="btn-primary-cta">View Products</a>
+                    <a href="{{url_for('add_product')}}" class="btn-secondary-cta">Sell Product</a>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <img src="{{ url_for('static', filename='images/campus_hero.png') }}" alt="Campus Reuse Marketplace">
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <div class="section-header">
+                <div>
+                    <h3>Explore Categories</h3>
+                    <p>Browse pre-loved campus essentials sorted by category</p>
+                </div>
+            </div>
+
+            <div class="category-grid">
+                <a href="{{ url_for('view_product') }}" class="category-card">
+                    <div class="category-img-wrap">
+                        <img src="{{ url_for('static', filename='images/books.png') }}" alt="Books">
+                    </div>
+                    <p>Books</p>
+                </a>
+
+                <a href="{{ url_for('view_product') }}" class="category-card">
+                    <div class="category-img-wrap">
+                        <img src="{{ url_for('static', filename='images/electronics.png') }}" alt="Electronics">
+                    </div>
+                    <p>Electronics</p>
+                </a>
+
+                <a href="{{ url_for('view_product') }}" class="category-card">
+                    <div class="category-img-wrap">
+                        <img src="{{ url_for('static', filename='images/sports.png') }}" alt="Sports">
+                    </div>
+                    <p>Sports</p>
+                </a>
+
+                <a href="{{ url_for('view_product') }}" class="category-card">
+                    <div class="category-img-wrap">
+                        <img src="{{ url_for('static', filename='images/clothing.png') }}" alt="Clothing">
+                    </div>
+                    <p>Clothing</p>
+                </a>
+
+                <a href="{{ url_for('view_product') }}" class="category-card">
+                    <div class="category-img-wrap">
+                        <img src="{{ url_for('static', filename='images/notes.png') }}" alt="Notes">
+                    </div>
+                    <p>Notes</p>
+                </a>
+
+                <a href="{{ url_for('view_product') }}" class="category-card">
+                    <div class="category-img-wrap">
+                        <img src="{{ url_for('static', filename='images/others.png') }}" alt="Others">
+                    </div>
+                    <p>Others</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="recent-section">
+            <div class="section-header">
+                <div>
+                    <h3>Recently Added Products</h3>
+                    <p>Fresh listings posted by students across campus</p>
+                </div>
+                <a href="{{ url_for('view_product') }}" class="section-link">View All Products</a>
+            </div>
+
+            {% if data %}
+            <div class="recent-grid">
+                {% for i in data %}
+                <article class="recent-card">
+                    <div class="recent-thumb">
+                        <img src="{{ url_for('static', filename=i[7]) if i[7] else url_for('static', filename='images/others.png') }}"
+                             alt="{{ i[2] }}">
+                        <span class="recent-type-pill">{{ i[3] }}</span>
+                    </div>
+
+                    <div class="recent-body">
+                        <div class="recent-title-row">
+                            <h4 class="recent-name">{{ i[2] }}</h4>
+                            <span class="recent-price">{{ i[5] }}</span>
+                        </div>
+
+                        <p class="recent-desc">{{ i[4] }}</p>
+
+                        <div class="recent-meta">
+                            <span class="recent-condition">{{ i[6] }}</span>
+                            <a href="{{ url_for('contact_seller', pid=i[0]) }}" class="recent-card-btn">
+                                Contact Seller
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="recent-placeholder">
+                <p class="recent-placeholder-title">Ready for your next campus find</p>
+                <p class="recent-placeholder-text">Newly listed items from students will appear right here. Have something to pass along?</p>
+                <a href="{{ url_for('add_product') }}">Post Your First Item</a>
+            </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

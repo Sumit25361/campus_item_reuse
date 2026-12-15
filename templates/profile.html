@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Campus Reuse Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/marketplace.css') }}">
+</head>
+<body class="marketplace-page">
+    {% include 'nav.html' %}
+
+    <main class="page-shell-narrow">
+        <div class="page-header">
+            <div>
+                <span class="page-badge">Account</span>
+                <h1 class="page-title">My Profile</h1>
+                <p class="page-subtitle">View your Campus Reuse Marketplace account details.</p>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="btn-slate-outline">Back to Dashboard</a>
+        </div>
+
+        <div class="surface-card">
+            <div class="profile-header-box">
+                <div class="avatar-circle profile-avatar">{{ user[1][0] if user[1] else 'U' }}</div>
+                <div>
+                    <h2 class="profile-name">{{ user[1] }}</h2>
+                    <p class="profile-email">{{ user[2] }}</p>
+                </div>
+            </div>
+
+            <div class="seller-row">
+                <span class="seller-label">Name</span>
+                <span class="seller-value">{{ user[1] }}</span>
+            </div>
+
+            <div class="seller-row">
+                <span class="seller-label">Email</span>
+                <span class="seller-value">{{ user[2] }}</span>
+            </div>
+
+            <div class="seller-row">
+                <span class="seller-label">Contact</span>
+                <span class="seller-value">{{ user[4] }}</span>
+            </div>
+
+            <div class="profile-actions">
+                <a href="{{ url_for('update_profile') }}" class="btn-emerald">Update Profile</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
