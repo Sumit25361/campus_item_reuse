@@ -15,11 +15,7 @@ def _load_env(path):
 
 
 _ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
-try:
-    from dotenv import load_dotenv
-    load_dotenv(_ENV_PATH)
-except ImportError:
-    _load_env(_ENV_PATH)
+_load_env(_ENV_PATH)
 
 
 app=Flask(__name__)
